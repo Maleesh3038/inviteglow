@@ -857,7 +857,10 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
   // plain simple sans-serif instead of the decorative serif every other
   // useClearNameFont couple gets there.
   const useSimpleFamilyFont = isAnjanaNipuni || isNipuniAnjana
-  const isRedTheme = isKrishalJayakshi || isAnjanaNipuni || isDevindaKaveesha
+  // bhagya-thilina- wants the invitation colors to match their Homecoming
+  // — same deep-red palette already built for the other red-theme couples.
+  const isBhagyaThilina = slug === 'bhagya-thilina'
+  const isRedTheme = isKrishalJayakshi || isAnjanaNipuni || isDevindaKaveesha || isBhagyaThilina
   // vinuri-akalanka- wants the whole invitation in the same warm
   // champagne/dusty-rose family as the cover screen, instead of this
   // template's default botanical green — the cover's gold/cream tones
