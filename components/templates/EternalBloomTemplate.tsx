@@ -1233,13 +1233,15 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
               const evDateDisplay = useOrdinalDate
                 ? `${evDate.getDate()}${ordinalSuffix(evDate.getDate())} ${evDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}`
                 : evDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+              // bhagya-thilina- only: show the weekday too (e.g. "Sunday, 24th January 2027").
+              const evDateFull = isBhagyaThilina ? `${evDate.toLocaleDateString('en-GB', { weekday: 'long' })}, ${evDateDisplay}` : evDateDisplay
               const evTimeDisplay = evDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' Onwards'
               return (
                 <motion.div key={ev.key} style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                   <div style={pretitleStyle(PRIMARY)}>{ev.icon} Save the Date</div>
                   <div style={titleStyle(DARK)}>{ev.label}</div>
                   {[
-                    { icon: "📅", label: "Date", val: evDateDisplay, tsKey: '' },
+                    { icon: "📅", label: "Date", val: evDateFull, tsKey: '' },
                     { icon: "⏰", label: "Time", val: evTimeDisplay, tsKey: '' },
                     { icon: "📍", label: "Venue", val: ev.venue, sub: ev.venue_address, tsKey: 'venue_name', subTsKey: 'venue_address' },
                   ].map(d => (
