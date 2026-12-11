@@ -46,12 +46,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // other invitation keeps its title/description exactly as before.
   const normalizedSlug = String(slug || '').trim().toLowerCase().replace(/-+$/, '')
   const isImeshaMadusankaLunch = normalizedSlug === 'imesha-madusanka-lunch'
+  // bhagya-thilina- is a homecoming invitation, so its share-preview text
+  // says "Homecoming" instead of "Wedding".
+  const isBhagyaThilina = normalizedSlug === 'bhagya-thilina'
   const title = brideName && groomName
-    ? (isImeshaMadusankaLunch ? `${brideName} & ${groomName}'s Invitation` : `${brideName} & ${groomName}'s Wedding Invitation`)
+    ? (isImeshaMadusankaLunch
+        ? `${brideName} & ${groomName}'s Invitation`
+        : isBhagyaThilina
+          ? `${brideName} & ${groomName}'s Homecoming Invitation`
+          : `${brideName} & ${groomName}'s Wedding Invitation`)
     : "You're Invited! | InviteGlow"
   const description = isImeshaMadusankaLunch
     ? "Tap to view our invitation and let us know if you can celebrate with us."
-    : "Tap to view our wedding invitation and let us know if you can celebrate with us."
+    : isBhagyaThilina
+      ? "Tap to view our homecoming invitation and let us know if you can celebrate with us."
+      : "Tap to view our wedding invitation and let us know if you can celebrate with us."
 
   // This is the thumbnail shown when the invitation link is shared on
   // WhatsApp / Facebook / etc — the "og:image" the messaging app fetches.
