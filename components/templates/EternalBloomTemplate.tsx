@@ -1424,6 +1424,13 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                       </div>
                     )}
                   </div>
+                ) : isShethiPutha && W.gallery.length === 1 ? (
+                  // shethi-putha- only: a single photo sits centered, larger, with a
+                  // soft blue frame — the 2-column grid would push it to the left half.
+                  <div style={{ maxWidth: 320, margin: "0 auto", borderRadius: 24, overflow: "hidden", background: `${PRIMARY_LIGHT}33`, border: `4px solid ${PRIMARY_LIGHT}`, boxShadow: "0 8px 24px rgba(37,57,94,0.15)" }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={W.gallery[0]} alt="" style={{ width: "100%", height: "auto", display: "block" }} />
+                  </div>
                 ) : (
                   <div style={{ columnCount: 2, columnGap: 10 }}>
                     {W.gallery.map((src, i) => (
