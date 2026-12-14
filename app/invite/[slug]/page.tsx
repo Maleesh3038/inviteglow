@@ -49,14 +49,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // bhagya-thilina- is a homecoming invitation, so its share-preview text
   // says "Homecoming" instead of "Wedding".
   const isBhagyaThilina = normalizedSlug === 'bhagya-thilina'
-  const title = brideName && groomName
+  // shethi-putha- is a baby's birthday invitation — share preview shows the
+  // child's name only, with birthday wording.
+  const isShethiPutha = normalizedSlug === 'shethi-putha'
+  const title = isShethiPutha
+    ? "Shethi's Birthday Invitation"
+    : brideName && groomName
     ? (isImeshaMadusankaLunch
         ? `${brideName} & ${groomName}'s Invitation`
         : isBhagyaThilina
           ? `${brideName} & ${groomName}'s Homecoming Invitation`
           : `${brideName} & ${groomName}'s Wedding Invitation`)
     : "You're Invited! | InviteGlow"
-  const description = isImeshaMadusankaLunch
+  const description = isShethiPutha
+    ? "Tap to view our birthday invitation and let us know if you can celebrate with us."
+    : isImeshaMadusankaLunch
     ? "Tap to view our invitation and let us know if you can celebrate with us."
     : isBhagyaThilina
       ? "Tap to view our homecoming invitation and let us know if you can celebrate with us."
