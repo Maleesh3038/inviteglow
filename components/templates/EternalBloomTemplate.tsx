@@ -211,22 +211,23 @@ function ContactRow({ name, phone, primary, nameColor = '#2d3d28', phoneColor = 
   )
 }
 
-function LeafDivider({ color, size = 20 }: { color: string; size?: number }) {
+function LeafDivider({ color, size = 20, icon }: { color: string; size?: number; icon?: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
       <div style={{ width: 34, height: 1, background: color, opacity: 0.4 }} />
+      {icon ? <span style={{ fontSize: size * 1.3, lineHeight: 1 }}>{icon}</span> : (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
         <path d="M12 2C7 6 4 11 4 15a8 8 0 0016 0c0-4-3-9-8-13z" fill={color} opacity="0.8" />
         <path d="M12 4v16" stroke="#fff" strokeWidth="0.8" opacity="0.5" />
-      </svg>
+      </svg>)}
       <div style={{ width: 34, height: 1, background: color, opacity: 0.4 }} />
     </div>
   )
 }
 
 // ── Guest intro screen ──
-function GuestIntroScreen({ guestName, onDone, primary, primaryLight, dark, cream, midTint = "#eef2e6" }: {
-  guestName: string; onDone: () => void; primary: string; primaryLight: string; dark: string; cream: string; midTint?: string
+function GuestIntroScreen({ guestName, onDone, primary, primaryLight, dark, cream, midTint = "#eef2e6", icon, tagline }: {
+  guestName: string; onDone: () => void; primary: string; primaryLight: string; dark: string; cream: string; midTint?: string; icon?: string; tagline?: string
 }) {
   return (
     <motion.div key="intro" initial={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1, ease: "easeInOut" }}
@@ -239,7 +240,7 @@ function GuestIntroScreen({ guestName, onDone, primary, primaryLight, dark, crea
       <div style={{ position: "absolute", width: 300, height: 300, borderRadius: "50%", background: `radial-gradient(circle, ${primaryLight}44, transparent)`, top: "22%", left: "50%", transform: "translateX(-50%)" }} />
       <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: [0.4, 1.1, 1], opacity: 1 }} transition={{ duration: 1.1, ease: "easeOut", delay: 0.2 }}
         style={{ position: "relative", zIndex: 1, marginBottom: "1.6rem" }}>
-        <LeafDivider color={primary} size={22} />
+        <LeafDivider color={primary} size={22} icon={icon} />
       </motion.div>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.9 }} style={{ position: "relative", zIndex: 1, marginBottom: "1rem" }}>
         <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: "clamp(1.9rem,6.5vw,2.7rem)", color: dark, lineHeight: 1.2 }}>
@@ -248,7 +249,7 @@ function GuestIntroScreen({ guestName, onDone, primary, primaryLight, dark, crea
       </motion.div>
       <motion.div initial={{ opacity: 0, letterSpacing: "0.1em" }} animate={{ opacity: 1, letterSpacing: "0.4em" }} transition={{ duration: 0.9, delay: 1.6 }}
         style={{ fontSize: 10, textTransform: "uppercase", color: `${primary}cc`, fontFamily: "'Inter',sans-serif" }}>
-        Where Love Blooms
+        {tagline || "Where Love Blooms"}
       </motion.div>
       <motion.div style={{ position: "absolute", bottom: 0, left: 0, height: 3, background: `linear-gradient(to right,${primary},${primaryLight})`, borderRadius: 100 }}
         initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 5, ease: "linear", delay: 0.4 }} onAnimationComplete={onDone} />
@@ -312,7 +313,7 @@ function MusicPlayerUI({ title, artist, audioRef, primary, primaryLight, dark, m
 }
 
 // ── RSVP ──
-function RSVP({ coupleId, askDrinking, primary, dark, cream, muted, guestName, simpleForm }: { coupleId: string; askDrinking: boolean; primary: string; dark: string; cream: string; muted: string; guestName: string; simpleForm?: boolean }) {
+function RSVP({ coupleId, askDrinking, primary, dark, cream, muted, guestName, simpleForm, icon }: { coupleId: string; askDrinking: boolean; primary: string; dark: string; cream: string; muted: string; guestName: string; simpleForm?: boolean; icon?: string }) {
   const [name, setName] = useState(guestName || ""); const [guestCount, setGuestCount] = useState(1)
   const [step, setStep] = useState<"form" | "count" | "drinking" | "done">("form")
   const [finalResponse, setFinalResponse] = useState<"yes" | "no">("yes"); const [saving, setSaving] = useState(false)
@@ -329,7 +330,7 @@ function RSVP({ coupleId, askDrinking, primary, dark, cream, muted, guestName, s
   if (simpleForm) return <SimpleRSVP coupleId={coupleId} primary={primary} dark={dark} cream={cream} muted={muted} guestName={guestName} />
   return (
     <div style={{ padding: "0 1.5rem 2.4rem", textAlign: "center" }}>
-      <LeafDivider color={primary} />
+      <LeafDivider color={primary} icon={icon} />
       <div style={{ fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: primary, margin: "16px 0 8px", fontWeight: 700 }}>Be Our Guest</div>
       <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: "1.8rem", color: dark, marginBottom: 24 }}>Will You Join Us?</div>
       <div style={{ background: "#fff", borderRadius: 20, padding: 24, maxWidth: 380, margin: "0 auto", boxShadow: "0 4px 20px rgba(45,61,40,0.08)" }}>
@@ -376,7 +377,7 @@ function RSVP({ coupleId, askDrinking, primary, dark, cream, muted, guestName, s
         )}
         {step === "done" && (
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-            <div style={{ fontSize: 28, marginBottom: 8 }}>{finalResponse === "yes" ? "🌿" : "🙏"}</div>
+            <div style={{ fontSize: 28, marginBottom: 8 }}>{finalResponse === "yes" ? (icon || "🌿") : "🙏"}</div>
             <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontSize: "1.3rem", color: primary, marginBottom: 4 }}>{finalResponse === "yes" ? `See you there, ${name}!` : `We'll miss you, ${name}.`}</div>
             <div style={{ fontSize: 12, color: muted }}>{finalResponse === "yes" ? (guestCount > 1 ? `Party of ${guestCount} confirmed!` : "We can't wait to celebrate with you.") : "Thank you for letting us know."}</div>
           </motion.div>
@@ -751,7 +752,7 @@ function Leaf({ size, color }: { size: number; color: string }) {
     </svg>
   )
 }
-function PetalShower({ primary, primaryLight, imageUrl }: { primary: string; primaryLight: string; imageUrl?: string }) {
+function PetalShower({ primary, primaryLight, imageUrl, emojis }: { primary: string; primaryLight: string; imageUrl?: string; emojis?: string[] }) {
   const items: { left: string; size: number; delay: number; dur: number; lite: boolean; kind: "flower" | "leaf" }[] = [
     { left: "2%", size: 15, delay: 0, dur: 16, lite: false, kind: "flower" },
     { left: "10%", size: 11, delay: 2.5, dur: 19, lite: true, kind: "leaf" },
@@ -770,7 +771,9 @@ function PetalShower({ primary, primaryLight, imageUrl }: { primary: string; pri
     <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 90, overflow: "hidden" }}>
       {items.map((p, i) => (
         <span key={i} className="eb-petal" style={{ left: p.left, animationDelay: `${p.delay}s`, animationDuration: `${p.dur}s` }}>
-          {imageUrl ? (
+          {emojis ? (
+            <span style={{ fontSize: p.size * 1.4, opacity: p.lite ? 0.6 : 0.9, display: "block" }}>{emojis[i % emojis.length]}</span>
+          ) : imageUrl ? (
             // shashini-kavishka- only: her own uploaded gold lotus image,
             // falling instead of the generic flower/leaf shapes — sized up
             // a little bigger than those since it's a more detailed image.
@@ -852,7 +855,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
   // thin cursive script wasn't reading well for this couple's names either.
   const isDilshikaNiran = slug === 'dilshika-niran'
   const useClearNameFont = isAnjanaNipuni || isNipuniAnjana || isDilkiKasun || isVinuriAkalanka || isSandaminiChanaka || isNimanshiSupun || isDilshikaNiran
-  const coverNameScale = isDilkiKasun || isVinuriAkalanka || isSandaminiChanaka || isNimanshiSupun ? 0.82 : 1
+  const coverNameScale = isShethiPutha ? 1.15 : isDilkiKasun || isVinuriAkalanka || isSandaminiChanaka || isNimanshiSupun ? 0.82 : 1
   // anjana-nipuni- and nipuni-anjana- want the "Our Families" card in a
   // plain simple sans-serif instead of the decorative serif every other
   // useClearNameFont couple gets there.
@@ -860,6 +863,10 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
   // bhagya-thilina- wants the invitation colors to match their Homecoming
   // — same deep-red palette already built for the other red-theme couples.
   const isBhagyaThilina = slug === 'bhagya-thilina'
+  // shethi-putha- is a baby's birthday invitation, not a wedding — gets its own
+  // baby-blue + cream palette, cute fonts, birthday wording, and shows only the
+  // child's name ("Shethi"). Every other link on this template is untouched.
+  const isShethiPutha = slug === 'shethi-putha'
   const isRedTheme = isKrishalJayakshi || isAnjanaNipuni || isDevindaKaveesha || isBhagyaThilina
   // vinuri-akalanka- wants the whole invitation in the same warm
   // champagne/dusty-rose family as the cover screen, instead of this
@@ -877,6 +884,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
   // nimanshi-supun- wants a rose gold theme instead of this template's
   // default botanical green.
   const isRoseGoldTheme = isNimanshiSupun
+  const hasThemeOverride = isRedTheme || isChampagneTheme || isGoldWhiteTheme || isRoseGoldTheme || isShethiPutha
   // Tracks whether the cover photo (couple's own upload, or the bundled
   // default stock photo as a fallback) actually loaded. If BOTH fail — e.g.
   // the static default asset is missing from this deployment — we stop
@@ -890,11 +898,11 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
   // krishal-jayakshi- only: a deep-red palette requested to match their
   // Homecoming colors, overriding this template's default sage/moss theme
   // (and any custom colors set on the dashboard) for this invitation alone.
-  const PRIMARY = isRedTheme ? "#9c2b2b" : isChampagneTheme ? "#b0895f" : isGoldWhiteTheme ? "#bb8f2e" : isRoseGoldTheme ? "#b76e79" : (couple.custom_colors?.primary || DEFAULT_PALETTE.primary)
-  const PRIMARY_LIGHT = isRedTheme ? "#dba89f" : isChampagneTheme ? "#e6cda4" : isGoldWhiteTheme ? "#ead9a8" : isRoseGoldTheme ? "#ecc9c6" : (couple.custom_colors?.primaryLight || DEFAULT_PALETTE.primaryLight)
-  const DARK = isRedTheme ? "#3a1414" : isChampagneTheme ? "#3e2f22" : isGoldWhiteTheme ? "#3a2f1a" : isRoseGoldTheme ? "#5c3a3d" : (couple.custom_colors?.dark || DEFAULT_PALETTE.dark)
-  const CREAM = isRedTheme ? "#faf3ec" : isChampagneTheme ? "#faf5ec" : isGoldWhiteTheme ? "#fffdf8" : isRoseGoldTheme ? "#fff8f6" : (couple.custom_colors?.cream || DEFAULT_PALETTE.cream)
-  const MUTED = isRedTheme ? "#9a7a74" : isChampagneTheme ? "#a4876c" : isGoldWhiteTheme ? "#a8906a" : isRoseGoldTheme ? "#ab8782" : DEFAULT_PALETTE.muted
+  const PRIMARY = isShethiPutha ? "#3f78bd" : isRedTheme ? "#9c2b2b" : isChampagneTheme ? "#b0895f" : isGoldWhiteTheme ? "#bb8f2e" : isRoseGoldTheme ? "#b76e79" : (couple.custom_colors?.primary || DEFAULT_PALETTE.primary)
+  const PRIMARY_LIGHT = isShethiPutha ? "#b9d3f0" : isRedTheme ? "#dba89f" : isChampagneTheme ? "#e6cda4" : isGoldWhiteTheme ? "#ead9a8" : isRoseGoldTheme ? "#ecc9c6" : (couple.custom_colors?.primaryLight || DEFAULT_PALETTE.primaryLight)
+  const DARK = isShethiPutha ? "#25395e" : isRedTheme ? "#3a1414" : isChampagneTheme ? "#3e2f22" : isGoldWhiteTheme ? "#3a2f1a" : isRoseGoldTheme ? "#5c3a3d" : (couple.custom_colors?.dark || DEFAULT_PALETTE.dark)
+  const CREAM = isShethiPutha ? "#fbf8f0" : isRedTheme ? "#faf3ec" : isChampagneTheme ? "#faf5ec" : isGoldWhiteTheme ? "#fffdf8" : isRoseGoldTheme ? "#fff8f6" : (couple.custom_colors?.cream || DEFAULT_PALETTE.cream)
+  const MUTED = isShethiPutha ? "#6b82a6" : isRedTheme ? "#9a7a74" : isChampagneTheme ? "#a4876c" : isGoldWhiteTheme ? "#a8906a" : isRoseGoldTheme ? "#ab8782" : DEFAULT_PALETTE.muted
 
   // Priority: an explicit cover_video_url from the admin always wins. If
   // that's empty, only fall back to the default demo video when the couple
@@ -966,6 +974,9 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
       }).filter(e => e.enabled && e.date.length > 0)
     : (couple.wedding_date ? [{ key: 'wedding', ...EVENT_META.wedding, enabled: true, venue: couple.venue || '', venue_address: couple.venue_address || '', date: couple.wedding_date, maps_url: couple.maps_url || '', show_ordinal_date: false }] : [])
 
+  // shethi-putha-: the event card reads "Birthday Party" with a cake icon.
+  const shownEvents = isShethiPutha ? eventsList.map(e => ({ ...e, label: 'Birthday Party', icon: '🎂' })) : eventsList
+
   const sv = {
     gallery: couple.section_visibility?.gallery ?? true, countdown: couple.section_visibility?.countdown ?? true,
     timeline: couple.section_visibility?.timeline ?? true, seat_finder: couple.section_visibility?.seat_finder ?? true,
@@ -980,6 +991,14 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
     song: couple.song_title || DEFAULT_SONG_TITLE, artist: couple.song_artist || DEFAULT_SONG_ARTIST,
     timeline: couple.timeline || [], seats: couple.seats || {}, gallery: couple.gallery || [],
   }
+  // shethi-putha- helpers: child's name only, cute fonts, blue hero tint.
+  const displayBride = isShethiPutha ? 'Shethi' : W.bride
+  const NAME_FONT_CUTE = "'Pacifico',cursive"
+  const BODY_FONT = isShethiPutha ? "'Fredoka',sans-serif" : "'Cormorant Garamond',serif"
+  const HERO_TINT = isShethiPutha ? "35,56,95" : "45,61,40"
+  const titleX = (dark: string): React.CSSProperties => isShethiPutha
+    ? { ...titleStyle(dark), fontFamily: "'Fredoka',sans-serif", fontStyle: "normal", fontWeight: 600, fontSize: "1.6rem" }
+    : titleStyle(dark)
 
   useEffect(() => {
     if (!isSandaminiChanaka || W.gallery.length <= 1) return
@@ -998,12 +1017,12 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
         ...(couple.bride && (couple as any).bride_phone ? [{ name: couple.bride, phone: (couple as any).bride_phone }] : []),
       ]
 
-  const TINT_SAGE = isRedTheme ? "#f6e4e0" : isChampagneTheme ? "#f4e8d8" : isGoldWhiteTheme ? "#f8f0dc" : isRoseGoldTheme ? "#f9e6e4" : "#eef2e6"
+  const TINT_SAGE = isShethiPutha ? "#e7f0fb" : isRedTheme ? "#f6e4e0" : isChampagneTheme ? "#f4e8d8" : isGoldWhiteTheme ? "#f8f0dc" : isRoseGoldTheme ? "#f9e6e4" : "#eef2e6"
 
   return (
     <div style={{ fontFamily: "'Inter',sans-serif", minHeight: "100vh", background: CREAM }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pacifico&family=Fredoka:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
         @keyframes spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
         input::placeholder { color: #b5c2ac; }
         .eb-petal {
@@ -1019,11 +1038,12 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
       `}</style>
 
       {isKrishalJayakshi && opened && <PetalShower primary={PRIMARY} primaryLight={PRIMARY_LIGHT} />}
+      {isShethiPutha && opened && <PetalShower primary={PRIMARY} primaryLight={PRIMARY_LIGHT} emojis={["⭐", "✨", "🎈", "🎀"]} />}
       {isShashiniKavishka && opened && <PetalShower primary={PRIMARY} primaryLight={PRIMARY_LIGHT} imageUrl="/shashini-kavishka-lotus.png" />}
 
       <AnimatePresence>
         {showIntro && guestName && (
-          <GuestIntroScreen guestName={guestName} onDone={() => setShowIntro(false)} primary={PRIMARY} primaryLight={PRIMARY_LIGHT} dark={DARK} cream={CREAM} midTint={TINT_SAGE} />
+          <GuestIntroScreen guestName={guestName} onDone={() => setShowIntro(false)} primary={PRIMARY} primaryLight={PRIMARY_LIGHT} dark={DARK} cream={CREAM} midTint={TINT_SAGE} icon={isShethiPutha ? "🎈" : undefined} tagline={isShethiPutha ? "Let's Celebrate" : undefined} />
         )}
       </AnimatePresence>
 
@@ -1033,7 +1053,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
         <AnimatePresence>
           {!opened && (
             <motion.div key="cover" exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.5 }}
-              style={{ minHeight: "100vh", display: "flex", alignItems: "flex-start", justifyContent: "center", position: "relative", overflow: "hidden", background: DARK, paddingTop: isMalshaniIsuru ? "35vh" : (isVinuriAkalanka || isSandaminiChanaka) ? "27vh" : "21vh" }}>
+              style={{ minHeight: "100vh", display: "flex", alignItems: "flex-start", justifyContent: "center", position: "relative", overflow: "hidden", background: DARK, paddingTop: isShethiPutha ? "9vh" : isMalshaniIsuru ? "35vh" : (isVinuriAkalanka || isSandaminiChanaka) ? "27vh" : "21vh" }}>
 
               {coverPhotoOk ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -1080,14 +1100,16 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
                 style={{ textAlign: "center", width: "86%", maxWidth: 340, position: "relative", zIndex: 10, padding: "0 1rem" }}>
 
-                <div style={{ ...ts('subtitle'), fontSize: 10, letterSpacing: "0.35em", textTransform: "uppercase", color: "rgba(255,255,255,0.9)", marginBottom: isMalshaniIsuru ? "1.6rem" : "0.9rem", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>{(couple as any).cover_badge_text || "Wedding Invitation"}</div>
-                <div style={{ ...ts('bride_name'), fontFamily: useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: useClearNameFont ? 700 : 400, fontStyle: useClearNameFont ? "italic" : "normal", fontSize: coupleNameFontSize(W.bride, coverNameScale), color: "#fff", lineHeight: isMalshaniIsuru ? 1.15 : 1, textShadow: "0 2px 6px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.6)", maxWidth: "100%", overflowWrap: "break-word", wordBreak: "break-word" }}>{W.bride}</div>
+                <div style={{ ...ts('subtitle'), fontSize: 10, letterSpacing: "0.35em", textTransform: "uppercase", color: "rgba(255,255,255,0.9)", marginBottom: isMalshaniIsuru ? "1.6rem" : "0.9rem", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>{isShethiPutha ? "Birthday Invitation" : ((couple as any).cover_badge_text || "Wedding Invitation")}</div>
+                <div style={{ ...ts('bride_name'), fontFamily: isShethiPutha ? NAME_FONT_CUTE : useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: isShethiPutha ? 400 : useClearNameFont ? 700 : 400, fontStyle: isShethiPutha ? "normal" : useClearNameFont ? "italic" : "normal", fontSize: coupleNameFontSize(W.bride, coverNameScale), color: "#fff", lineHeight: isMalshaniIsuru ? 1.15 : 1, textShadow: "0 2px 6px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.6)", maxWidth: "100%", overflowWrap: "break-word", wordBreak: "break-word" }}>{displayBride}</div>
+                {isShethiPutha ? (<div style={{ marginTop: 10, fontSize: "1.5rem", textShadow: "0 2px 8px rgba(0,0,0,0.5)" }}>🎈 🎂 🎈</div>) : (<>
                 <div style={{ margin: isMalshaniIsuru ? "22px 0" : "8px 0", display: "flex", alignItems: "center", justifyContent: "center", gap: isMalshaniIsuru ? 14 : 10 }}>
                   <div style={{ height: 1, width: isMalshaniIsuru ? 52 : 40, background: "rgba(255,255,255,0.6)" }} />
                   <div style={{ width: 5, height: 5, borderRadius: "50%", background: "#f0d488" }} />
                   <div style={{ height: 1, width: isMalshaniIsuru ? 52 : 40, background: "rgba(255,255,255,0.6)" }} />
                 </div>
-                <div style={{ ...ts('groom_name'), fontFamily: useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: useClearNameFont ? 700 : 400, fontStyle: useClearNameFont ? "italic" : "normal", fontSize: coupleNameFontSize(W.groom, coverNameScale), color: "#fff", lineHeight: isMalshaniIsuru ? 1.15 : 1, textShadow: "0 2px 6px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.6)", maxWidth: "100%", overflowWrap: "break-word", wordBreak: "break-word", marginTop: isMalshaniIsuru ? 8 : 0 }}>{W.groom}</div>
+                <div style={{ ...ts('groom_name'), fontFamily: isShethiPutha ? NAME_FONT_CUTE : useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: isShethiPutha ? 400 : useClearNameFont ? 700 : 400, fontStyle: isShethiPutha ? "normal" : useClearNameFont ? "italic" : "normal", fontSize: coupleNameFontSize(W.groom, coverNameScale), color: "#fff", lineHeight: isMalshaniIsuru ? 1.15 : 1, textShadow: "0 2px 6px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.6)", maxWidth: "100%", overflowWrap: "break-word", wordBreak: "break-word", marginTop: isMalshaniIsuru ? 8 : 0 }}>{W.groom}</div>
+                </>)}
 
                 {guestName && (
                   <>
@@ -1133,13 +1155,14 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                 <img src={W.couplePhoto} alt={`${W.bride} and ${W.groom}`} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%" }}
                   onError={e => { (e.currentTarget as HTMLImageElement).src = DEFAULT_PHOTO }} />
               )}
-              <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top,${CREAM} 0%,rgba(45,61,40,0.15) 60%,rgba(45,61,40,0.4) 100%)` }} />
+              <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top,${CREAM} 0%,rgba(${HERO_TINT},0.15) 60%,rgba(${HERO_TINT},0.4) 100%)` }} />
               <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "2rem 1.5rem", textAlign: "center", zIndex: 5 }}>
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                  <div style={{ fontSize: 9, letterSpacing: "0.5em", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", marginBottom: "0.8rem" }}>{(couple as any).together_with_text || "Together with their families"}</div>
-                  <div style={{ fontFamily: useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: useClearNameFont ? 700 : 400, fontStyle: useClearNameFont ? "italic" : "normal", fontSize: combinedNameFontSize(W.bride, W.groom), color: "#fff", lineHeight: 1, textShadow: "0 2px 20px rgba(45,61,40,0.3)" }}>
-                    <span style={ts('bride_name')}>{W.bride}</span><span style={{ color: PRIMARY_LIGHT }}> &amp; </span><span style={ts('groom_name')}>{W.groom}</span>
+                  <div style={{ fontSize: 9, letterSpacing: "0.5em", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", marginBottom: "0.8rem" }}>{isShethiPutha ? "Come celebrate with us" : ((couple as any).together_with_text || "Together with their families")}</div>
+                  <div style={{ fontFamily: isShethiPutha ? NAME_FONT_CUTE : useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: isShethiPutha ? 400 : useClearNameFont ? 700 : 400, fontStyle: isShethiPutha ? "normal" : useClearNameFont ? "italic" : "normal", fontSize: isShethiPutha ? "clamp(2.8rem,10vw,3.8rem)" : combinedNameFontSize(W.bride, W.groom), color: "#fff", lineHeight: 1, textShadow: "0 2px 20px rgba(45,61,40,0.3)" }}>
+                    {isShethiPutha ? <span style={ts('bride_name')}>{displayBride}</span> : <><span style={ts('bride_name')}>{W.bride}</span><span style={{ color: PRIMARY_LIGHT }}> &amp; </span><span style={ts('groom_name')}>{W.groom}</span></>}
                   </div>
+                  {isShethiPutha && <div style={{ marginTop: 10, fontFamily: "'Fredoka',sans-serif", fontSize: 14, letterSpacing: "0.2em", textTransform: "uppercase", color: "#fff", textShadow: "0 2px 10px rgba(0,0,0,0.4)" }}>🎂 Birthday Party 🎈</div>}
                   <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 14 }}>
                     <a href="#rsvp" style={{ background: `linear-gradient(135deg,${PRIMARY},${PRIMARY_LIGHT})`, color: "#fff", borderRadius: 100, padding: "10px 22px", fontSize: 11, letterSpacing: "0.15em", textDecoration: "none" }}>RSVP</a>
                     <a href={eventsList[0]?.maps_url || couple.maps_url || '#'} target="_blank" rel="noopener noreferrer" style={{ background: "rgba(0,0,0,0.15)", backdropFilter: "blur(8px)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.8)", borderRadius: 100, padding: "10px 22px", fontSize: 11, letterSpacing: "0.15em", textDecoration: "none", fontWeight: 600 }}>Location</a>
@@ -1161,14 +1184,14 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                 <img src="/shashini-kavishka-lotus.png" alt="" style={{ position: "absolute", top: -14, right: -14, width: 88, height: "auto", opacity: 0.16, transform: "rotate(12deg)", pointerEvents: "none" }} />
               )}
               <div style={pretitleStyle(PRIMARY)}>With Love</div>
-              <div style={{ textAlign: "center", fontSize: 13, color: DARK, lineHeight: 2, fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic" }}>
-                {(couple as any).family_invitation_text ||
+              <div style={{ textAlign: "center", fontSize: 13, color: DARK, lineHeight: 2, fontFamily: BODY_FONT, fontStyle: isShethiPutha ? "normal" : "italic" }}>
+                {isShethiPutha ? "Join us for a day filled with balloons, cake, laughter and lots of love as we celebrate our little star's special day!" : (couple as any).family_invitation_text ||
                   "Like a garden that blooms in its season, our love has grown into something beautiful. Join us as we begin this new chapter together."}
               </div>
             </motion.div>
 
             {/* Family names */}
-            {(W.brideFamilyName || W.groomFamilyName) && (
+            {!isShethiPutha && (W.brideFamilyName || W.groomFamilyName) && (
               <motion.div style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>Our Families</div>
                 <div style={{ textAlign: "center", padding: 12, background: TINT_SAGE, borderRadius: 12, fontSize: 13, color: DARK, lineHeight: 2, fontFamily: useSimpleFamilyFont ? "'Inter',sans-serif" : useClearNameFont ? "'Playfair Display',serif" : undefined }}>
@@ -1198,7 +1221,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {isNimanshiSupun && (
               <motion.div style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>⛪ Save the Date</div>
-                <div style={titleStyle(DARK)}>Church Wedding</div>
+                <div style={titleX(DARK)}>Church Wedding</div>
                 {[
                   { icon: "🙏", label: "Service", val: "Holy Mass" },
                   { icon: "⏰", label: "Time", val: "10.30 AM" },
@@ -1221,7 +1244,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             )}
 
             {/* Events */}
-            {eventsList.map(ev => {
+            {shownEvents.map(ev => {
               const evDate = new Date(ev.date)
               // Ordinal date ("5th December 2026") is admin-controlled per
               // event via the "Show date as 5th, 22nd..." toggle in the
@@ -1239,7 +1262,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
               return (
                 <motion.div key={ev.key} style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                   <div style={pretitleStyle(PRIMARY)}>{ev.icon} Save the Date</div>
-                  <div style={titleStyle(DARK)}>{ev.label}</div>
+                  <div style={titleX(DARK)}>{ev.label}</div>
                   {[
                     { icon: "📅", label: "Date", val: evDateFull, tsKey: '' },
                     { icon: "⏰", label: "Time", val: evTimeDisplay, tsKey: '' },
@@ -1272,7 +1295,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {isDilshikaNiran && (
               <motion.div style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>🎉 Save the Date</div>
-                <div style={titleStyle(DARK)}>Reception</div>
+                <div style={titleX(DARK)}>Reception</div>
                 {[
                   { icon: "⏰", label: "Time", val: "7.00 PM onwards" },
                   { icon: "🏨", label: "Venue", val: "Grandeeza Hotel", sub: "Negombo" },
@@ -1296,7 +1319,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {/* Countdown — full-width bordered band, matching Floral Romance */}
             {sv.countdown && (
               <div id="savethedate" style={{ background: "#fff", padding: "1.5rem 1rem", textAlign: "center", borderTop: `1px solid ${PRIMARY_LIGHT}`, borderBottom: `1px solid ${PRIMARY_LIGHT}`, marginBottom: 16 }}>
-                <div style={{ ...pretitleStyle(PRIMARY), ...ts('countdown_label') }}>Counting Down to Our Big Day</div>
+                <div style={{ ...pretitleStyle(PRIMARY), ...ts('countdown_label') }}>{isShethiPutha ? "Counting Down to the Party 🎈" : "Counting Down to Our Big Day"}</div>
                 {/* Was hardcoded to the legacy couple.wedding_date field, which
                     stays blank/stale once an admin configures the couple's
                     events individually (engagement/wedding/homecoming) via
@@ -1305,18 +1328,18 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                     and share links already use: the first enabled event in
                     the admin's chosen order, falling back to wedding_date
                     only for couples still on the old single-date setup. */}
-                <Countdown targetDate={eventsList[0]?.date || W.date} dark={DARK} tint={TINT_SAGE} labelColor={(isRedTheme || isChampagneTheme || isGoldWhiteTheme || isRoseGoldTheme) ? MUTED : undefined} />
+                <Countdown targetDate={eventsList[0]?.date || W.date} dark={DARK} tint={TINT_SAGE} labelColor={hasThemeOverride ? MUTED : undefined} />
               </div>
             )}
 
             {/* RSVP */}
-            <div id="rsvp"><RSVP coupleId={couple.id} askDrinking={couple.ask_drinking} primary={PRIMARY} dark={DARK} cream={CREAM} muted={MUTED} guestName={guestName} simpleForm={isAnjanaNipuni || isNipuniAnjana} /></div>
+            <div id="rsvp"><RSVP coupleId={couple.id} askDrinking={isShethiPutha ? false : couple.ask_drinking} primary={PRIMARY} dark={DARK} cream={CREAM} muted={MUTED} guestName={guestName} simpleForm={isAnjanaNipuni || isNipuniAnjana} icon={isShethiPutha ? "🎈" : undefined} /></div>
 
             {/* Timeline */}
             {sv.timeline && W.timeline.length > 0 && (
               <motion.div style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>Our Celebration</div>
-                <div style={titleStyle(DARK)}>The Wedding Lineup</div>
+                <div style={titleX(DARK)}>{isShethiPutha ? "Party Lineup" : "The Wedding Lineup"}</div>
                 <div style={{ position: "relative", paddingLeft: 20 }}>
                   <div style={{ position: "absolute", left: 6, top: 0, bottom: 0, width: 1, background: `${PRIMARY_LIGHT}` }} />
                   {W.timeline.map((t, i) => (
@@ -1335,9 +1358,9 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {((couple as any).enable_guest_wishes ?? false) && (
               <motion.div id="wishes" style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>With Love</div>
-                <div style={titleStyle(DARK)}>Wishes for Us</div>
+                <div style={titleX(DARK)}>{isShethiPutha ? "Wishes for Shethi" : "Wishes for Us"}</div>
                 <div style={{ fontSize: 12.5, color: MUTED, textAlign: 'center', marginBottom: 16 }}>
-                  Share your wishes and blessings with {W.bride} &amp; {W.groom}.
+                  Share your wishes and blessings with {isShethiPutha ? displayBride : <>{W.bride} &amp; {W.groom}</>}.
                 </div>
                 <WishesWall coupleId={couple.id} primary={PRIMARY} primaryLight={PRIMARY_LIGHT} dark={DARK} cream={CREAM} muted={MUTED} />
               </motion.div>
@@ -1347,7 +1370,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {sv.seat_finder && couple.show_seating && Object.keys(W.seats).length > 0 && (
               <motion.div style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>Be Our Guest</div>
-                <div style={titleStyle(DARK)}>Find Your Table</div>
+                <div style={titleX(DARK)}>Find Your Table</div>
                 <div style={{ fontSize: 13, color: MUTED, marginBottom: 12, textAlign: "center" }}>Search your name to find your assigned table</div>
                 <SeatFinder seats={W.seats} primary={PRIMARY} dark={DARK} cream={CREAM} muted={MUTED} />
               </motion.div>
@@ -1356,7 +1379,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {/* Music */}
             {sv.music && (
               <motion.div style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <div style={pretitleStyle(PRIMARY)}>Our Song</div>
+                <div style={pretitleStyle(PRIMARY)}>{isShethiPutha ? "Party Tunes 🎶" : "Our Song"}</div>
                 <MusicPlayerUI title={W.song} artist={W.artist} audioRef={audioRef} primary={PRIMARY} primaryLight={PRIMARY_LIGHT} dark={DARK} muted={MUTED} />
               </motion.div>
             )}
@@ -1365,7 +1388,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {sv.gallery && W.gallery.length > 0 && (
               <motion.div id="gallery" style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>Our Story</div>
-                <div style={titleStyle(DARK)}>Our Moments</div>
+                <div style={titleX(DARK)}>{isShethiPutha ? "Sweet Memories" : "Our Moments"}</div>
                 {isSandaminiChanaka ? (
                   // Full-width slideshow: one photo at a time, auto-advancing
                   // every ~5s with a crossfade. A guest can also swipe
@@ -1422,13 +1445,13 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                   <img src="/shashini-kavishka-lotus.png" alt="" style={{ position: "absolute", top: -14, right: -14, width: 88, height: "auto", opacity: 0.16, transform: "rotate(12deg)", pointerEvents: "none" }} />
                 )}
                 <div style={pretitleStyle(PRIMARY)}>A Special Note</div>
-                <div style={titleStyle(DARK)}>To Our Lovely Guests</div>
+                <div style={titleX(DARK)}>To Our Lovely Guests</div>
                 <div style={{ textAlign: "center", fontSize: 13, color: DARK, lineHeight: 2 }}>
-                  {(couple as any).thank_you_text || "With hearts full of love and gratitude, we are so happy to celebrate this beautiful chapter of our lives with you. Thank you for your love, your blessings, and for being part of our journey."}
+                  {isShethiPutha ? "Thank you for being part of our little one's special day. Your love, blessings and presence make it even sweeter!" : (couple as any).thank_you_text || "With hearts full of love and gratitude, we are so happy to celebrate this beautiful chapter of our lives with you. Thank you for your love, your blessings, and for being part of our journey."}
                 </div>
                 <div style={{ textAlign: "center", marginTop: 18 }}>
                   <div style={{ fontSize: 11, color: MUTED, letterSpacing: "0.1em" }}>With all our love,</div>
-                  <div style={{ fontFamily: useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: useClearNameFont ? 700 : 400, fontStyle: useClearNameFont ? "italic" : "normal", fontSize: "1.8rem", color: PRIMARY, marginTop: 4 }}>{W.bride} &amp; {W.groom}</div>
+                  <div style={{ fontFamily: isShethiPutha ? NAME_FONT_CUTE : useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: isShethiPutha ? 400 : useClearNameFont ? 700 : 400, fontStyle: isShethiPutha ? "normal" : useClearNameFont ? "italic" : "normal", fontSize: "1.8rem", color: PRIMARY, marginTop: 4 }}>{isShethiPutha ? displayBride : <>{W.bride} &amp; {W.groom}</>}</div>
                 </div>
               </motion.div>
             )}
@@ -1437,16 +1460,16 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
             {contactList.length > 0 && (
               <motion.div id="contact" style={cardStyle()} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                 <div style={pretitleStyle(PRIMARY)}>Get In Touch</div>
-                <div style={titleStyle(DARK)}>Contact Numbers</div>
+                <div style={titleX(DARK)}>Contact Numbers</div>
                 <div style={{ display: 'grid', gap: 10 }}>
-                  {contactList.map((c, i) => <ContactRow key={i} name={c.name} phone={c.phone} primary={PRIMARY} nameColor={(isRedTheme || isChampagneTheme || isGoldWhiteTheme || isRoseGoldTheme) ? DARK : undefined} phoneColor={(isRedTheme || isChampagneTheme || isGoldWhiteTheme || isRoseGoldTheme) ? MUTED : undefined} />)}
+                  {contactList.map((c, i) => <ContactRow key={i} name={c.name} phone={c.phone} primary={PRIMARY} nameColor={hasThemeOverride ? DARK : undefined} phoneColor={hasThemeOverride ? MUTED : undefined} />)}
                 </div>
               </motion.div>
             )}
 
             <div style={{ padding: "2rem 1.5rem 6rem", textAlign: "center", background: "#fff", borderTop: `1px solid ${PRIMARY_LIGHT}`, borderRadius: "24px 24px 0 0" }}>
               <div style={{ display: "flex", justifyContent: "center", marginBottom: 10, opacity: 0.6 }}>
-                <svg width={40} height={40} viewBox="0 0 24 24" fill="none"><path d="M12 2C7 6 4 11 4 15a8 8 0 0016 0c0-4-3-9-8-13z" fill={PRIMARY} /></svg>
+                {isShethiPutha ? <span style={{ fontSize: 34 }}>🎈</span> : <svg width={40} height={40} viewBox="0 0 24 24" fill="none"><path d="M12 2C7 6 4 11 4 15a8 8 0 0016 0c0-4-3-9-8-13z" fill={PRIMARY} /></svg>}
               </div>
               <div style={{ fontFamily: "'Great Vibes',cursive", fontSize: "1.5rem", color: PRIMARY, marginBottom: 4 }}>InviteGlow</div>
               <div style={{ fontSize: 9, letterSpacing: "0.3em", textTransform: "uppercase", color: MUTED }}>inviteglow.com · Digital Wedding Invitations</div>
@@ -1457,7 +1480,7 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
       </div>
       {opened && (
         <BottomNavBar
-          primary={PRIMARY} accent={(isRedTheme || isChampagneTheme || isGoldWhiteTheme || isRoseGoldTheme) ? PRIMARY_LIGHT : undefined} dark={DARK}
+          primary={PRIMARY} accent={hasThemeOverride ? PRIMARY_LIGHT : undefined} dark={DARK}
           mapsUrl={eventsList[0]?.maps_url || couple.maps_url || ''}
           hasWishes={(couple as any).enable_guest_wishes ?? false}
           hasGallery={sv.gallery && W.gallery.length > 0}
