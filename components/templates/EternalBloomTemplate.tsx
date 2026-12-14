@@ -854,6 +854,10 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
   // dilshika-niran- also gets the clearer bold serif cover name font — the
   // thin cursive script wasn't reading well for this couple's names either.
   const isDilshikaNiran = slug === 'dilshika-niran'
+  // shethi-putha- is a baby's birthday invitation, not a wedding — gets its own
+  // baby-blue + cream palette, cute fonts, birthday wording, and shows only the
+  // child's name ("Shethi"). Every other link on this template is untouched.
+  const isShethiPutha = slug === 'shethi-putha'
   const useClearNameFont = isAnjanaNipuni || isNipuniAnjana || isDilkiKasun || isVinuriAkalanka || isSandaminiChanaka || isNimanshiSupun || isDilshikaNiran
   const coverNameScale = isShethiPutha ? 1.15 : isDilkiKasun || isVinuriAkalanka || isSandaminiChanaka || isNimanshiSupun ? 0.82 : 1
   // anjana-nipuni- and nipuni-anjana- want the "Our Families" card in a
@@ -863,10 +867,6 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
   // bhagya-thilina- wants the invitation colors to match their Homecoming
   // — same deep-red palette already built for the other red-theme couples.
   const isBhagyaThilina = slug === 'bhagya-thilina'
-  // shethi-putha- is a baby's birthday invitation, not a wedding — gets its own
-  // baby-blue + cream palette, cute fonts, birthday wording, and shows only the
-  // child's name ("Shethi"). Every other link on this template is untouched.
-  const isShethiPutha = slug === 'shethi-putha'
   const isRedTheme = isKrishalJayakshi || isAnjanaNipuni || isDevindaKaveesha || isBhagyaThilina
   // vinuri-akalanka- wants the whole invitation in the same warm
   // champagne/dusty-rose family as the cover screen, instead of this
