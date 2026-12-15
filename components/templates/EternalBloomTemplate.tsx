@@ -1156,6 +1156,18 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                   onError={e => { (e.currentTarget as HTMLImageElement).src = DEFAULT_PHOTO }} />
               )}
               <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top,${CREAM} 0%,rgba(${HERO_TINT},0.15) 60%,rgba(${HERO_TINT},0.4) 100%)` }} />
+              {/* dilshika-niran- only: a Bible verse at the top of the hero photo,
+                  over the church/sky area. A soft dark fade behind it keeps the
+                  white text readable against the bright sky. */}
+              {isDilshikaNiran && (
+                <>
+                  <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 130, background: "linear-gradient(to bottom, rgba(30,24,16,0.45) 0%, transparent 100%)", pointerEvents: "none" }} />
+                  <div style={{ position: "absolute", top: 26, left: 0, right: 0, padding: "0 1.5rem", textAlign: "center", zIndex: 5 }}>
+                    <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontWeight: 600, fontSize: "1.35rem", lineHeight: 1.3, color: "#fff", textShadow: "0 2px 10px rgba(0,0,0,0.55)" }}>My Beloved Is Mine, And I&apos;m His</div>
+                    <div style={{ marginTop: 6, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: "rgba(255,255,255,0.92)", textShadow: "0 2px 8px rgba(0,0,0,0.55)" }}>Song of Solomon 2:16</div>
+                  </div>
+                </>
+              )}
               <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "2rem 1.5rem", textAlign: "center", zIndex: 5 }}>
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
                   <div style={{ fontSize: 9, letterSpacing: "0.5em", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", marginBottom: "0.8rem" }}>{isShethiPutha ? "Come celebrate with us" : ((couple as any).together_with_text || "Together with their families")}</div>
