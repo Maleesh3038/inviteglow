@@ -1223,9 +1223,9 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                       labels throughout this template) instead of any
                       decorative serif/script here — every other
                       useClearNameFont couple is unaffected. */}
-                  {W.brideFamilyName && <><strong style={useSimpleFamilyFont ? { fontWeight: 700 } : useClearNameFont ? { fontSize: "1.4em" } : undefined}>{W.brideFamilyName}</strong><br /></>}
+                  {W.brideFamilyName && <><strong style={isDilshikaNiran ? { fontFamily: "'Cormorant Garamond',serif", fontSize: "1.2em", fontWeight: 600 } : useSimpleFamilyFont ? { fontWeight: 700 } : useClearNameFont ? { fontSize: "1.4em" } : undefined}>{W.brideFamilyName}</strong><br /></>}
                   {W.brideFamilyName && W.groomFamilyName && <><span style={useSimpleFamilyFont ? { fontFamily: "'Inter',sans-serif", fontWeight: 400, fontStyle: "normal" } : useClearNameFont ? { fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontWeight: 400 } : undefined}>together with</span><br /></>}
-                  {W.groomFamilyName && <><strong style={useSimpleFamilyFont ? { fontWeight: 700 } : useClearNameFont ? { fontSize: "1.4em" } : undefined}>{W.groomFamilyName}</strong><br /></>}
+                  {W.groomFamilyName && <><strong style={isDilshikaNiran ? { fontFamily: "'Cormorant Garamond',serif", fontSize: "1.2em", fontWeight: 600 } : useSimpleFamilyFont ? { fontWeight: 700 } : useClearNameFont ? { fontSize: "1.4em" } : undefined}>{W.groomFamilyName}</strong><br /></>}
                   <span style={{ color: MUTED, fontFamily: useSimpleFamilyFont ? "'Inter',sans-serif" : useClearNameFont ? "'Cormorant Garamond',serif" : undefined }}>
                     {((couple as any).family_invitation_text || "request the honour of your presence\nto celebrate the marriage of their loving children")
                       .split('\n').map((line: string, i: number, arr: string[]) => <span key={i}>{line}{i < arr.length - 1 && <br />}</span>)}
