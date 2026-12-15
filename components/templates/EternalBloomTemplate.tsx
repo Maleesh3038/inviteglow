@@ -1164,7 +1164,9 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                 <img src={W.couplePhoto} alt={`${W.bride} and ${W.groom}`} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 20%" }}
                   onError={e => { (e.currentTarget as HTMLImageElement).src = DEFAULT_PHOTO }} />
               )}
-              <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top,${CREAM} 0%,rgba(${HERO_TINT},0.15) 60%,rgba(${HERO_TINT},0.4) 100%)` }} />
+              <div style={{ position: "absolute", inset: 0, // dilshika-niran- only: a darker scrim behind the names/eyebrow so the white text
+                // is readable (the default cream fade made it vanish over the white dress/flowers).
+                background: isDilshikaNiran ? `linear-gradient(to top,${CREAM} 0%,rgba(24,30,20,0.62) 15%,rgba(24,30,20,0.55) 34%,rgba(${HERO_TINT},0.1) 62%,rgba(${HERO_TINT},0.3) 100%)` : `linear-gradient(to top,${CREAM} 0%,rgba(${HERO_TINT},0.15) 60%,rgba(${HERO_TINT},0.4) 100%)` }} />
               {/* dilshika-niran- only: a Bible verse at the top of the hero photo,
                   over the church/sky area. A soft dark fade behind it keeps the
                   white text readable against the bright sky. */}
@@ -1179,14 +1181,14 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
               )}
               <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "2rem 1.5rem", textAlign: "center", zIndex: 5 }}>
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
-                  <div style={{ fontSize: 9, letterSpacing: "0.5em", textTransform: "uppercase", color: "rgba(255,255,255,0.7)", marginBottom: "0.8rem" }}>{isShethiPutha ? "Come celebrate with us" : ((couple as any).together_with_text || "Together with their families")}</div>
-                  <div style={{ fontFamily: isShethiPutha ? NAME_FONT_CUTE : useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: isShethiPutha ? 400 : useClearNameFont ? 700 : 400, fontStyle: isShethiPutha ? "normal" : useClearNameFont ? "italic" : "normal", fontSize: isShethiPutha ? "clamp(2.8rem,10vw,3.8rem)" : combinedNameFontSize(W.bride, W.groom), color: "#fff", lineHeight: 1, textShadow: "0 2px 20px rgba(45,61,40,0.3)" }}>
+                  <div style={{ fontSize: 9, letterSpacing: "0.5em", textTransform: "uppercase", color: isDilshikaNiran ? "#fff" : "rgba(255,255,255,0.7)", fontWeight: isDilshikaNiran ? 600 : undefined, textShadow: isDilshikaNiran ? "0 2px 8px rgba(0,0,0,0.7)" : undefined, marginBottom: "0.8rem" }}>{isShethiPutha ? "Come celebrate with us" : ((couple as any).together_with_text || "Together with their families")}</div>
+                  <div style={{ fontFamily: isShethiPutha ? NAME_FONT_CUTE : useClearNameFont ? "'Cormorant Garamond',serif" : "'Great Vibes',cursive", fontWeight: isShethiPutha ? 400 : useClearNameFont ? 700 : 400, fontStyle: isShethiPutha ? "normal" : useClearNameFont ? "italic" : "normal", fontSize: isShethiPutha ? "clamp(2.8rem,10vw,3.8rem)" : combinedNameFontSize(W.bride, W.groom), color: "#fff", lineHeight: 1, textShadow: isDilshikaNiran ? "0 2px 6px rgba(0,0,0,0.75), 0 4px 20px rgba(0,0,0,0.5)" : "0 2px 20px rgba(45,61,40,0.3)" }}>
                     {isShethiPutha ? <span style={ts('bride_name')}>{displayBride}</span> : <><span style={ts('bride_name')}>{W.bride}</span><span style={{ color: PRIMARY_LIGHT }}> &amp; </span><span style={ts('groom_name')}>{W.groom}</span></>}
                   </div>
                   {isShethiPutha && <div style={{ marginTop: 10, fontFamily: "'Fredoka',sans-serif", fontSize: 14, letterSpacing: "0.2em", textTransform: "uppercase", color: "#fff", textShadow: "0 2px 10px rgba(0,0,0,0.4)" }}>🎂 Birthday Party 🎈</div>}
                   <div style={{ display: "flex", gap: 10, justifyContent: "center", marginTop: 14 }}>
                     <a href="#rsvp" style={{ background: `linear-gradient(135deg,${PRIMARY},${PRIMARY_LIGHT})`, color: "#fff", borderRadius: 100, padding: "10px 22px", fontSize: 11, letterSpacing: "0.15em", textDecoration: "none" }}>RSVP</a>
-                    <a href={eventsList[0]?.maps_url || couple.maps_url || '#'} target="_blank" rel="noopener noreferrer" style={{ background: "rgba(0,0,0,0.15)", backdropFilter: "blur(8px)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.8)", borderRadius: 100, padding: "10px 22px", fontSize: 11, letterSpacing: "0.15em", textDecoration: "none", fontWeight: 600 }}>Location</a>
+                    <a href={eventsList[0]?.maps_url || couple.maps_url || '#'} target="_blank" rel="noopener noreferrer" style={{ background: isDilshikaNiran ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.15)", backdropFilter: "blur(8px)", color: "#fff", border: "1.5px solid rgba(255,255,255,0.8)", borderRadius: 100, padding: "10px 22px", fontSize: 11, letterSpacing: "0.15em", textDecoration: "none", fontWeight: 600 }}>Location</a>
                   </div>
                 </motion.div>
               </div>
