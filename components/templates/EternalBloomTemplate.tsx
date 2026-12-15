@@ -1097,6 +1097,15 @@ function EternalBloomInner({ couple }: { couple: Couple }) {
                   darkens again near the bottom for the button. */}
               <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(20,16,8,0.58) 0%, rgba(20,16,8,0.4) 20%, rgba(20,16,8,0.14) 40%, rgba(20,16,8,0.12) 65%, rgba(20,16,8,0.5) 85%, rgba(20,16,8,0.75) 100%)`, zIndex: 3 }} />
 
+              {/* dilshika-niran- only: the same Bible verse at the very top of the
+                  cover (the screen before "Open Invitation"), above the names. */}
+              {isDilshikaNiran && (
+                <div style={{ position: "absolute", top: "6vh", left: 0, right: 0, padding: "0 1.5rem", textAlign: "center", zIndex: 10 }}>
+                  <div style={{ fontFamily: "'Cormorant Garamond',serif", fontStyle: "italic", fontWeight: 600, fontSize: "1.3rem", lineHeight: 1.3, color: "#fff", textShadow: "0 2px 10px rgba(0,0,0,0.7)" }}>My Beloved Is Mine, And I&apos;m His</div>
+                  <div style={{ marginTop: 6, fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", color: "rgba(255,255,255,0.92)", textShadow: "0 2px 8px rgba(0,0,0,0.7)" }}>Song of Solomon 2:16</div>
+                </div>
+              )}
+
               <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
                 style={{ textAlign: "center", width: "86%", maxWidth: 340, position: "relative", zIndex: 10, padding: "0 1rem" }}>
 
